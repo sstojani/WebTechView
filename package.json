@@ -1,0 +1,16 @@
+{
+  "name": "webtechview",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "API-first website technology detector inspired by Wappalyzer-style fingerprints.",
+  "scripts": {
+    "start": "node src/server.js",
+    "update-tech-db": "node scripts/update-technologies.js",
+    "check": "node --check src/server.js && node --check src/scanner.js && node --check src/detectors.js && node --check src/wappalyzer-engine.js && node --check src/url-policy.js && node --check src/token-store.js && node --check src/usage-store.js && node --check public/app.js",
+    "smoke": "node test/smoke.test.js && node test/api.test.js && node test/external-engine.test.js && node test/version-heuristics.test.js && node test/security.test.js && node test/tokens.test.js && node test/stats-refresh.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

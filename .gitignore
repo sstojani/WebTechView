@@ -1,0 +1,8 @@
+data/technologies.json
+data/categories.json
+data/scan-history.jsonl
+data/api-tokens.json
+data/test-api-tokens.json
+data/usage-stats.json
+data/test-usage-stats.json
+node_modules/

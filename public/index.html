@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WebTechView Command Center</title>
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <div class="brand">
+        <img class="brand-logo" src="/logo.svg" alt="WebTechView logo">
+        <div>
+          <strong>WebTechView</strong>
+          <span>Scanner API</span>
+        </div>
+      </div>
+      <nav class="nav">
+        <button class="nav-item active" data-view="dashboard">Dashboard</button>
+        <button class="nav-item" data-view="search">Search</button>
+        <button class="nav-item" data-view="tokens">API Tokens</button>
+      </nav>
+      <div class="sidebar-card">
+        <span class="eyebrow">Admin key</span>
+        <input id="admin-key" type="password" value="dev-local-key" aria-label="Admin API key">
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar">
+        <div>
+          <span class="eyebrow">System overview</span>
+          <h1 id="view-title">Command Dashboard</h1>
+        </div>
+        <button id="refresh" class="ghost-button" type="button">Refresh Data</button>
+      </header>
+
+      <section id="dashboard-view" class="view active">
+        <div class="stats-grid">
+          <article class="stat-card">
+            <span class="stat-label">Total API Requests</span>
+            <strong id="total-requests">0</strong>
+            <div class="meter"><span id="requests-meter"></span></div>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">Website Scans</span>
+            <strong id="total-scans">0</strong>
+            <div class="meter accent"><span id="scans-meter"></span></div>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">Managed Tokens</span>
+            <strong id="token-count">0</strong>
+            <div class="meter violet"><span id="tokens-meter"></span></div>
+          </article>
+          <article class="stat-card">
+            <span class="stat-label">Last Request</span>
+            <strong id="last-request">Never</strong>
+            <div class="meter muted"><span></span></div>
+          </article>
+        </div>
+
+        <div class="content-grid">
+          <section class="panel wide">
+            <div class="panel-heading">
+              <div>
+                <span class="eyebrow">Realtime</span>
+                <h2>API Usage</h2>
+              </div>
+            </div>
+            <div class="chart" id="usage-chart" aria-label="Daily usage chart"></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-heading">
+              <div>
+                <span class="eyebrow">Recent</span>
+                <h2>Scan Events</h2>
+              </div>
+            </div>
+            <div id="recent-scans" class="event-list"></div>
+          </section>
+        </div>
+      </section>
+
+      <section id="search-view" class="view">
+        <section class="panel search-panel">
+          <div class="panel-heading">
+            <div>
+              <span class="eyebrow">Manual lookup</span>
+              <h2>Run A Website Scan</h2>
+            </div>
+          </div>
+          <form id="scan-form" class="scan-form">
+            <label>
+              Target website
+              <input id="scan-url" type="url" placeholder="https://example.com" value="https://hygeia.al" required>
+            </label>
+            <label>
+              API token
+              <input id="scan-key" type="password" value="dev-local-key" required>
+            </label>
+            <button class="primary-button" type="submit">Scan Website</button>
+          </form>
+          <div id="scan-status" class="status-line"></div>
+        </section>
+        <section id="scan-results" class="results-grid"></section>
+        <section class="panel raw-panel">
+          <div class="panel-heading">
+            <div>
+              <span class="eyebrow">Response</span>
+              <h2>Raw JSON</h2>
+            </div>
+          </div>
+          <pre id="raw-json">{}</pre>
+        </section>
+      </section>
+
+      <section id="tokens-view" class="view">
+        <div class="token-layout">
+          <section class="panel token-list-panel">
+            <div class="panel-heading">
+              <div>
+                <span class="eyebrow">Access control</span>
+                <h2>Managed Tokens</h2>
+              </div>
+              <input id="token-filter" class="compact-input" placeholder="Filter tokens">
+            </div>
+            <div id="tokens-list" class="token-list"></div>
+          </section>
+
+          <aside class="panel token-create-panel">
+            <div class="panel-heading">
+              <div>
+                <span class="eyebrow">Create</span>
+                <h2>New API Token</h2>
+              </div>
+            </div>
+            <form id="token-form" class="token-form">
+              <label>
+                Token name
+                <input id="token-name" value="SOC+ integration" required>
+              </label>
+              <label>
+                Requests allowed
+                <input id="token-limit" type="number" min="1" value="60" required>
+                <span class="help-text">How many API requests this token can make per window.</span>
+              </label>
+              <label>
+                Window length
+                <input id="token-window" type="number" min="1" value="60" required>
+                <span class="help-text">Measured in seconds. 60 means one minute.</span>
+              </label>
+              <button class="primary-button" type="submit">Create And Test Token</button>
+            </form>
+            <div id="token-created" class="created-token hidden"></div>
+          </aside>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
